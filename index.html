@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Torneio Discord - Prêmios Individuais</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0d0d12;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* CARD DE TÍTULO */
+        .award-card {
+            background: #16161f;
+            border: 2px solid #333;
+            border-radius: 20px;
+            width: 280px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .award-card:hover {
+            transform: translateY(-10px);
+            border-color: #555;
+        }
+
+        /* EFEITOS DE LAVA COLORIDA */
+        .lava-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            background-size: 100% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: lava-flow 3s linear infinite;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        @keyframes lava-flow {
+            0% { background-position: 50% 0%; }
+            100% { background-position: 50% 200%; }
+        }
+
+        /* Cores Específicas */
+        .clutch { background-image: linear-gradient(0deg, #8a2be2, #ff00ff, #8a2be2); }
+        .mvp { background-image: linear-gradient(0deg, #ff8c00, #ffd700, #ff8c00); }
+        .executor { background-image: linear-gradient(0deg, #8b0000, #ff4500, #8b0000); }
+
+        /* CAMPO EDITÁVEL */
+        .player-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            color: white;
+            font-family: 'Orbitron';
+            text-align: center;
+            font-size: 1.2rem;
+            padding: 10px 0;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .player-input:focus {
+            background: white;
+            color: black;
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        button {
+            margin-top: 50px;
+            padding: 15px 40px;
+            font-family: 'Orbitron';
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff4500, #ff8c00);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="margin-bottom: 50px; letter-spacing: 5px;">HONRARIAS DO TORNEIO</h1>
+
+    <div class="container">
+        <div class="award-card" style="box-shadow: 0 0 20px rgba(138, 43, 226, 0.2);">
+            <span class="icon">🌌</span>
+            <span class="lava-text clutch">Clutch Master</span>
+            <input type="text" class="player-input" placeholder="Quem brilhou?">
+        </div>
+
+        <div class="award-card" style="box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);">
+            <span class="icon">⭐</span>
+            <span class="lava-text mvp">MVP</span>
+            <input type="text" class="player-input" placeholder="O melhor!">
+        </div>
+
+        <div class="award-card" style="box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);">
+            <span class="icon">💀</span>
+            <span class="lava-text executor">Executor</span>
+            <input type="text" class="player-input" placeholder="O carrasco...">
+        </div>
+    </div>
+
+    <button onclick="celebrate()">REVELAR VENCEDORES!</button>
+
+    <script>
+        function celebrate() {
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = 2000; 
+
+                confetti({
+                    ...defaults,
+                    particleCount: 40,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+                });
+                confetti({
+                    ...defaults,
+                    particleCount: 40,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+                });
+
+                clearInterval(interval);
+            }, 250);
+        }
+    </script>
+</body>
+</html>
